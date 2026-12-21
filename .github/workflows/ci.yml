@@ -14,4 +14,4 @@ jobs:
       # Alpaca headers are read at import time, so provide placeholders;
       # the Kraken client is lazy by design and must not need anything.
       - run: |
-          ALPACA_KEY_ID=x ALPACA_SECRET_KEY=x python -c "import server; print('tools:', len(server.mcp._tool_manager._tools))"
+          ALPACA_KEY_ID=x ALPACA_SECRET_KEY=x python -c "import asyncio, server; n = len(asyncio.run(server.mcp.list_tools())); print('tools:', n); assert n == 7"

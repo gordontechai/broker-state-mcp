@@ -50,8 +50,12 @@ A grid bot accumulates fractional leftovers; they are noise in an exposure view.
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
-Register with Claude Code (user scope). Use the **paper** Alpaca endpoint until you
-have a reason not to:
+Needs Python 3.11 or newer.
+
+Register with Claude Code (user scope). The server uses Alpaca's **paper** endpoint
+unless you set `ALPACA_BASE_URL`. For a live account, set it to
+`https://api.alpaca.markets` and use that account's keys; paper and live keys are not
+interchangeable. (Before December 2026 leaving it unset meant live.)
 
 ```bash
 claude mcp add broker-state -s user \
@@ -63,20 +67,23 @@ claude mcp add broker-state -s user \
 
 Credentials are read from the environment only. Nothing is written to disk.
 
-**Use read-only API keys.** Both Alpaca and Kraken let you scope a key to
-query-only permissions. This server never needs more, so do not give it more —
-defense in depth is cheap here.
+**Give it the least access you can.** Kraken lets you limit an API key to query
+permissions; this server never needs more. Alpaca's documentation does not describe a
+read-only Trading API key, so treat that key as able to trade: this server has no code
+that does, but anything else that can read its environment could.
 
 ## Example
+
+Made-up numbers:
 
 > *"What's my total exposure right now?"*
 
 ```json
 {
-  "alpaca":  { "account": { "equity": 975.74, "day_pl": 0.52, ... }, "positions": [ ... ] },
-  "kraken":  { "balance": { "assets": { "USD": {...}, "USDT": {...} }, "total_usd": 438.26 },
+  "alpaca":  { "account": { "equity": 1000.00, "day_pl": 1.25, ... }, "positions": [ ... ] },
+  "kraken":  { "balance": { "assets": { "USD": {...}, "USDT": {...} }, "total_usd": 500.00 },
                "positions": [] },
-  "combined_usd": 1414.00
+  "combined_usd": 1500.00
 }
 ```
 

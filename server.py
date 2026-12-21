@@ -16,15 +16,16 @@ import os
 
 import ccxt
 import requests
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 
-BASE = os.environ.get("ALPACA_BASE_URL", "https://api.alpaca.markets")
+# Paper unless told otherwise: live account data is an explicit opt-in.
+BASE = os.environ.get("ALPACA_BASE_URL") or "https://paper-api.alpaca.markets"
 HEADERS = {
     "APCA-API-KEY-ID": os.environ["ALPACA_KEY_ID"],
     "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET_KEY"],
 }
 
-mcp = FastMCP("broker-state")
+mcp = MCPServer("broker-state")
 
 
 def _get(path, **params):
